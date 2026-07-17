@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>釜山 8 天 7 夜專屬行程表 ✈️</title>
+    <style>
+        /* 基礎全域設定 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f0f4f8;
+            color: #333;
+            padding: 15px;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 10px;
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* 📅 Day 0 - Day 8 頁籤切換區 */
+        .tab-section-anchor {
+            scroll-margin-top: 10px;
+        }
+
+        .tab-container {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-btn {
+            background-color: #e2e8f0;
+            border: none;
+            padding: 10px 16px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border-radius: 20px;
+            cursor: pointer;
+            color: #4a5568;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .tab-btn.active {
+            background-color: #3498db;
+            color: white;
+            box-shadow: 0 4px 6px rgba(52, 152, 219, 0.3);
+        }
+
+        .tab-btn.prep-btn {
+            background-color: #feebc8;
+            color: #c05621;
+        }
+
+        .tab-btn.prep-btn.active {
+            background-color: #dd6b20;
+            color: white;
+            box-shadow: 0 4px 6px rgba(221, 107, 32, 0.3);
+        }
+
+        /* 網頁主外殼 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 15px;
+        }
+
+        /* 每日內容區塊 */
+        .day-content {
+            display: none;
+            width: 100%;
+            gap: 15px;
+        }
+
+        .day-content.active {
+            display: flex;
+        }
+
+        /* 左側與右側卡片設定 */
+        .left-panel, .right-panel {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .left-panel {
+            flex: 4;
+        }
+
+        .right-panel {
+            flex: 6;
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .left-panel h2 {
+            border-bottom-color: #e2e8f0;
+        }
+
+        /* 天氣連結樣式 */
+        .weather-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #2b6cb0;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.95rem;
+            background-color: #ebf8ff;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-top: 5px;
+            border: 1px solid #bee3f8;
+            transition: background 0.2s;
+        }
+
+        .weather-link:hover {
+            background-color: #bee3f8;
+        }
+
+        /* 📅 每日時間軸樣式 */
+        .timeline {
+            position: relative;
+            padding-left: 15px;
+            border-left: 2px solid #e2e8f0;
+            list-style: none;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -21px;
+            top: 4px;
+            background-color: #3498db;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+        }
+
+        .time-box {
+            font-size: 0.85rem;
+            color: #718096;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .event-title {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .event-desc {
+            font-size: 0.9rem;
+            color: #4a5568;
+            margin-top: 4px;
+            line-height: 1.5;
+        }
+
+        /* 地圖連結按鈕樣式 */
+        .map-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: #03c75a;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.85rem;
+            background-color: #f0fbf4;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-top: 5px;
+            border: 1px solid #d3f4df;
+        }
+
+        /* 左側備註卡片樣式 */
+        .info-card {
+            background-color: #f7fafc;
+            border-left: 4px solid #3182ce;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+
+        .info-card h4 {
+            color: #2b6cb0;
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+        }
+
+        .info-card ul {
+            padding-left: 20px;
+            font-size: 0.9rem;
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        /* 提醒文字重點醒目提示 */
+        .alert-text {
+            color: #e53e3e;
+            font-weight: bold;
+        }
+
+        /* 返回天數按鈕 */
+        .back-to-top-container {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .back-to-top-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #e2e8f0;
+            color: #4a5568;
+            border: none;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .back-to-top-btn:active {
+            background-color: #cbd5e1;
+        }
+
+        /* 🎒 新・行李打包清單區 */
+        .luggage-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .luggage-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        .luggage-box h3 {
+            font-size: 1.05rem;
+            color: #2d3748;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #dd6b20;
+            padding-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .luggage-list {
+            list-style: none;
+        }
+
+        .luggage-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: #4a5568;
+            cursor: pointer;
+        }
+
+        .luggage-item input {
+            margin-right: 8px;
+            margin-top: 3px;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .luggage-item input:checked + span {
+            text-decoration: line-through;
+            color: #a0aec0;
+        }
+
+        /* 📱 行動裝置 RWD 設定 */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column-reverse;
+                gap: 15px;
+            }
+
+            .left-panel, .right-panel {
+                width: 100%;
+            }
+
+            header {
+                padding: 15px 10px;
+            }
+
+            header h1 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🇰🇷 釜山 8 天 7 夜自由行</h1>
+        <p>7/7(二) - 7/14(二) 專屬精彩行程表</p>
+    </header>
+
+    <div id="schedule-anchor" class="tab-section-anchor"></div>
+
+    <!-- 頁籤導覽列 (新增 Day 0 行前準備) -->
+    <div class="tab-container" id="days-tabs">
+        <button class="tab-btn prep-btn active" onclick="switchDay(0)">🎒 行前準備</button>
+        <button class="tab-btn" onclick="switchDay(1)">7/7(二) Day 1</button>
+        <button class="tab-btn" onclick="switchDay(2)">7/8(三) Day 2</button>
+        <button class="tab-btn" onclick="switchDay(3)">7/9(四) Day 3</button>
+        <button class="tab-btn" onclick="switchDay(4)">7/10(五) Day 4</button>
+        <button class="tab-btn" onclick="switchDay(5)">7/11(六) Day 5</button>
+        <button class="tab-btn" onclick="switchDay(6)">7/12(日) Day 6</button>
+        <button class="tab-btn" onclick="switchDay(7)">7/13(一) Day 7</button>
+        <button class="tab-btn" onclick="switchDay(8)">7/14(二) Day 8</button>
+    </div>
+
+    <!-- 行程表主體 -->
+    <div class="container">
+
+        <!-- ==================== DAY 0 (行前準備) ==================== -->
+        <div id="day0" class="day-content active">
+            <div class="left-panel">
+                <h2>🌤️ 即時天氣查詢</h2>
+                <div class="info-card">
+                    <h4>韓國官方氣象查詢</h4>
+                    <p style="font-size:0.9rem; color:#718096; margin-bottom:10px;">出發前隨時點擊下方查看釜山當地最新的氣溫與降雨預報：</p>
+                    <a class="weather-link" href="https://www.kma.go.kr/nchn/index.do#" target="_blank">☀️ 進入韓國氣象廳查詢</a>
+                </div>
+            </div>
+            <div class="right-panel" style="background-color: #fffaf0;">
+                <h2>🎒 出國行李打包清單 (線上勾選)</h2>
+                <div class="luggage-grid">
+                    
+                    <!-- 1. 基本證件 & 重要資料 -->
+                    <div class="luggage-box">
+                        <h3>基本證件 & 重要資料 <span>🪪</span></h3>
+                        <ul class="luggage-list">
+                            <li class="luggage-item"><label><input type="checkbox"><span>護照（正本 + 影本）</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>機票、住宿資訊</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>保險資料</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>入境文件</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>國際信用卡</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>現金台幣</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>4 人證件照</span></label></li>
+                        </ul>
+                    </div>
+
+                    <!-- 2. 影印與備用 -->
+                    <div class="luggage-box">
+                        <h3>紙本影印 <span>📄</span></h3>
+                        <ul class="luggage-list">
+                            <li class="luggage-item"><label><input type="checkbox"><span>機票影本</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>eSIM QR碼資訊</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>行程表 / 購物單</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>餐廳預訂信</span></label></li>
+                        </ul>
+                    </div>
+
+                    <!-- 3. 隨身必備物品 -->
+                    <div class="luggage-box">
+                        <h3>隨身必備物品 <span>👜</span></h3>
+                        <ul class="luggage-list">
+                            <li class="luggage-item"><label><input type="checkbox"><span>隨身風扇</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>行動電源</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>小型隨身包</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>小垃圾袋</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>太陽眼鏡、帽子</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>輕便雨傘 4 支 / 雨衣</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>摺疊購物袋</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>卡皮巴拉零錢包</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>圓形標籤貼</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>轉接頭</span></label></li>
+                        </ul>
+                    </div>
+
+                    <!-- 4. 大人個人物品 -->
+                    <div class="luggage-box">
+                        <h3>大人個人物品 <span>👕</span></h3>
+                        <ul class="luggage-list">
+                            <li class="luggage-item"><label><input type="checkbox"><span>防曬外套</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>短袖上衣 6 件</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>薄長褲 / 裙子 6 件</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>運動鞋</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>替換內衣褲 6 套</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>睡衣</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>帽子</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>小孩防蚊用品</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>蚊子叮藥包</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>保溫壺 2 支</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>大人襪子</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>防風外套</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>拖鞋</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>雨傘 4 支</span></label></li>
+                        </ul>
+                    </div>
+
+                    <!-- 5. 衛生用品 -->
+                    <div class="luggage-box">
+                        <h3>衛生用品 <span>🧼</span></h3>
+                        <ul class="luggage-list">
+                            <li class="luggage-item"><label><input type="checkbox"><span>媽媽保養品</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>洗髮精 / 護髮</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>保濕乳液</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>女性生理用品</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>卸妝 / 卸妝棉</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>洗面乳</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>隱形眼鏡 / 藥水 / 食鹽水</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>眼鏡</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>圓梳</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>手機充電線</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>手錶充電線</span></label></li>
+                        </ul>
+                    </div>
+
+                    <!-- 6. 小孩個人物品 -->
+                    <div class="luggage-box">
+                        <h3>小孩個人物品 <span>👶</span></h3>
+                        <ul class="luggage-list">
+                            <li class="luggage-item"><label><input type="checkbox"><span>小孩換洗衣物（7 套）</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>小孩睡衣</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>拖鞋、帽子</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>小孩襪子（多帶幾雙）</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>防曬乳、蚊蟲叮咬藥膏</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>無印筆記本 + 蠟筆</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>保溫水壺 2 支</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>小零食</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>小孩備用藥 / 退燒藥</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>體溫器</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>防風外套</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>濕紙巾 / 酒精擦</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>沐浴乳洗髮精</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>乾髮帽</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>綁頭髮的</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>餐具袋</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>防曬外套、酒精</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>眼藥膏（結膜炎的）</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>保健品</span></label></li>
+                        </ul>
+                    </div>
+
+                    <!-- 7. 法寶 -->
+                    <div class="luggage-box">
+                        <h3>法寶（精油心靈療癒） <span>✨</span></h3>
+                        <ul class="luggage-list">
+                            <li class="luggage-item"><label><input type="checkbox"><span>淨化精油</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>細細的鼠尾草</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>活力精油</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>安神精油</span></label></li>
+                            <li class="luggage-item"><label><input type="checkbox"><span>淨化噴霧</span></label></li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== DAY 1 (7/7) ==================== -->
+        <div id="day1" class="day-content">
+            <div class="left-panel">
+                <h2>💡 今日重點與備忘</h2>
+                <div class="info-card">
+                    <h4>🏨 今日住宿地點</h4>
+                    <p>東橫INN 釜山海雲台 2</p>
+                    <a class="map-link" href="https://naver.me/GrqLD7w5" target="_blank">🗺️ NAVER MAP 地圖</a>
+                </div>
+                <div class="info-card" style="border-left-color: #e53e3e;">
+                    <h4 style="color: #e53e3e;">⚠️ 伍班長烤肉注意事項</h4>
+                    <p style="font-size: 0.9rem; line-height: 1.5;">
+                        <span class="alert-text">伍班長烤肉無法預訂</span>，只能直接到現場排隊。不過如果是平日晚上去，通常人潮較少不需排隊喔！
+                    </p>
+                </div>
+            </div>
+            <div class="right-panel">
+                <h2>📅 7/7 (二) 行程規劃</h2>
+                <ul class="timeline">
+                    <li class="timeline-item">
+                        <div class="time-box">04:15</div>
+                        <div class="event-title">出門 🚗</div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">05:55</div>
+                        <div class="event-title">抵達機場 ✈️</div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">07:55 - 11:15</div>
+                        <div class="event-title">搭機起飛（預計 12:00 出機場）</div>
+                        <div class="event-desc">車程抓 45 分鐘。</div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">12:00 - 13:00</div>
+                        <div class="event-title">Check in & 海雲台換錢 💵</div>
+                        <div class="event-desc">
+                            <a class="map-link" href="https://naver.me/xG06TDjR" target="_blank">🗺️ 換錢所地圖</a>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">13:00 - 15:00</div>
+                        <div class="event-title">午點與咖啡時間 ☕</div>
+                        <div class="event-desc">
+                            魚糕：<a class="map-link" href="https://naver.me/FRoB96w3" target="_blank">🗺️ 地圖</a><br>
+                            糖餅：<a class="map-link" href="https://naver.me/Gi0fofAl" target="_blank">🗺️ 地圖</a><br>
+                            Maga coffee 下午茶
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">15:00 - 18:00</div>
+                        <div class="event-title">海雲台沙灘 & 傳統夜市 🌊</div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">18:00 - 19:00</div>
+                        <div class="event-title">晚餐：伍班長烤肉 🥩 <span style="font-size:0.8rem; color:#e53e3e;">(現場排隊)</span></div>
+                        <div class="event-desc">
+                            <a class="map-link" href="https://naver.me/Gi0foOA8" target="_blank">🗺️ 地圖</a>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">19:00+</div>
+                        <div class="event-title">逛大創 🛍️</div>
+                        <div class="event-desc">
+                            Daiso：<a class="map-link" href="https://naver.me/FEq1T1cg" target="_blank">🗺️ 地圖</a>
+                        </div>
+                    </li>
+                </ul>
+                <div class="back-to-top-container">
+                    <button class="back-to-top-btn" onclick="scrollToSchedule()">⬆️ 返回天數選擇</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== DAY 2 (7/8) ==================== -->
+        <div id="day2" class="day-content">
+            <div class="left-panel">
+                <h2>💡 今日重點與備忘</h2>
+                <div class="info-card">
+                    <h4>🏨 今日住宿地點</h4>
+                    <p>東橫INN 釜山海雲台 2</p>
+                    <a class="map-link" href="https://naver.me/GrqLD7w5" target="_blank">🗺️ NAVER MAP 地圖</a>
+                </div>
+                <div class="info-card" style="border-left-color: #dd6b20;">
+                    <h4 style="color: #dd6b20;">🚞 列車與觀景台注意事項</h4>
+                    <ul style="padding-left: 15px; font-size: 0.9rem; line-height: 1.5;">
+                        <li><span class="alert-text">膠囊列車</span>：必須提前上官網把票訂好。</li>
+                        <li><span class="alert-text">清沙浦觀景台</span>：出發前務必留意天氣，若風速過大可能會暫時關閉。</li>
+                        <li><span class="alert-text">回程海岸列車</span>：一抵達清沙浦，記得<span class="alert-text">先去劃位換票</span>，再開始逛喔！</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="right-panel">
+                <h2>📅 7/8 (三) 行程規劃</h2>
+                <ul class="timeline">
+                    <li class="timeline-item">
+                        <div class="time-box">08:00 - 09:00</div>
+                        <div class="event-title">自然島鹽麵包 🥯</div>
+                        <div class="event-desc">
+                            <a class="map-link" href="https://naver.me/5LQqiMyt" target="_blank">🗺️ 地圖</a>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">09:00 - 09:30</div>
+                        <div class="event-title">膠囊列車 🚃 <span style="font-size:0.8rem; color:#dd6b20;">(需提前訂票)</span></div>
+                        <div class="event-desc">
+                            尾浦到清沙浦：<a class="map-link" href="https://naver.me/5bCrDfRA" target="_blank">🗺️ 地圖</a>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">09:30 - 11:30</div>
+                        <div class="event-title">清沙浦 & Diart coffee ☕</div>
+                        <div class="event-desc">
+                            清沙浦：<a class="map-link" href="https://naver.me/FRoB9ntz" target="_blank">🗺️ 地圖</a><br>
+                            <span style="color:#dd6b20; font-weight:bold;">※ 一到清沙浦先去換回程海岸列車的票！</span><br>
+                            Diart coffee：<a class="map-link" href="https://naver.me/5CCiY2wo" target="_blank">🗺️ 地圖</a>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">11:30 - 12:00</div>
+                        <div class="event-title">海岸列車 🚞</div>
+                        <div class="event-desc">清沙浦到尾浦。</div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">12:00 - 13:00</div>
+                        <div class="event-title">午餐：極品美味之旅 😋</div>
+                        <div class="event-desc">
+                            水邊豬肉湯飯：<a class="map-link" href="https://naver.me/GGGeYMa2" target="_blank">🗺️ 地圖</a><br>
+                            老虎冰淇淋大福：<a class="map-link" href="https://naver.me/FuNSOCx6" target="_blank">🗺️ 地圖</a><br>
+                            買瓦片鱈魚湯：<a class="map-link" href="https://naver.me/56xVTckU" target="_blank">🗺️ 地圖</a>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">13:00 - 15:00</div>
+                        <div class="event-title">Sea Life 釜山水族館 🐳</div>
+                        <div class="event-desc">
+                            <a class="map-link" href="https://naver.me/G2Y51mvX" target="_blank">🗺️ 地圖</a>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">15:00 - 18:00</div>
+                        <div class="event-title">海雲台沙灘 & 海雲台大街散策 🏖️</div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">18:00 - 19:00</div>
+                        <div class="event-title">晚餐：小香牛肋排 🥩</div>
+                        <div class="event-desc">
+                            <a class="map-link" href="https://naver.me/5kP1oqEr" target="_blank">🗺️ 地圖</a>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">19:00+</div>
+                        <div class="event-title">買回飯店享用宵夜 🍗</div>
+                        <div class="event-desc">橋村炸雞或黃色桶雞！</div>
+                    </li>
+                </ul>
+                <div class="back-to-top-container">
+                    <button class="back-to-top-btn" onclick="scrollToSchedule()">⬆️ 返回天數選擇</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== DAY 3 (7/9) ==================== -->
+        <div id="day3" class="day-content">
+            <div class="left-panel">
+                <h2>💡 今日重點與備忘</h2>
+                <div class="info-card">
+                    <h4>🏨 今日住宿地點</h4>
+                    <p>釜山大道酒店 (Seomyeon Brown Dot Hotel)</p>
+                    <a class="map-link" href="https://naver.me/GvWqsx1L" target="_blank">🗺️ NAVER MAP 地圖</a>
+                </div>
+            </div>
+            <div class="right-panel">
+                <h2>📅 7/9 (四) 行程規劃</h2>
+                <ul class="timeline">
+                    <li class="timeline-item">
+                        <div class="time-box">08:00 - 09:00</div>
+                        <div class="event-title">退房並寄放行李 🧳</div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">09:00 - 10:00</div>
+                        <div class="event-title">在飯店里吃鹽麵包當早餐 🥐</div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">10:00 - 12:00</div>
+                        <div class="event-title">海東龍宮寺 ⛩️</div>
+                        <div class="event-desc">
+                            <a class="map-link" href="https://naver.me/GYDxEqEM" target="_blank">🗺️ 地圖</a>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">12:00 - 15:00</div>
+                        <div class="event-title">樂天世界之旅 🎡</div>
+                        <div class="event-desc">
+                            午餐：吃樂天世界的「食物掉落餐廳」<br>
+                            樂天世界 (預估停留 2H)：<a class="map-link" href="https://naver.me/GWWzvyqV" target="_blank">🗺️ 地圖</a>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">15:00 - 17:00</div>
+                        <div class="event-title">斜坡滑車 Skyline Luge 🏎️</div>
+                        <div class="event-desc">
+                            預計停留 1.5H：<a class="map-link" href="https://naver.me/xTyqIVK0" target="_blank">🗺️ 地圖</a>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">17:00 - 18:00</div>
+                        <div class="event-title">晚餐：味贊王鹽烤肉 🥩</div>
+                        <div class="event-desc">
+                            <a class="map-link" href="https://naver.me/5holkTqO" target="_blank">🗺️ 地圖</a>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">18:00 - 19:00</div>
+                        <div class="event-title">領取行李 & 前往下一家飯店辦理入住 🏨</div>
+                        <div class="event-desc">移動到南浦洞飯店。</div>
+                    </li>
+                </ul>
+                <div class="back-to-top-container">
+                    <button class="back-to-top-btn" onclick="scrollToSchedule()">⬆️ 返回天數選擇</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== DAY 4 (7/10) ==================== -->
+        <div id="day4" class="day-content">
+            <div class="left-panel">
+                <h2>💡 今日重點與備忘</h2>
+                <div class="info-card">
+                    <h4>🏨 今日住宿地點</h4>
+                    <p>釜山大道酒店 (Seomyeon Brown Dot Hotel)</p>
+                    <a class="map-link" href="https://naver.me/GvWqsx1L" target="_blank">🗺️ NAVER MAP 地圖</a>
+                </div>
+                <div class="info-card" style="border-left-color: #319795;">
+                    <h4 style="color: #319795;">⏳ 餐點等待與預約提醒</h4>
+                    <ul style="padding-left: 15px; font-size: 0.9rem; line-height: 1.5;">
+                        <li><span class="alert-text">Egg Drop</span>：南浦洞店內用的餐點製作時間蠻長的，<span class="alert-text">至少需預留半小時</span>以上喔！</li>
+                        <li><span class="alert-text">明星一隻雞</span>：強烈建議<span class="alert-text">提前訂位</span>，且點完餐後需要耐心等待餐點現場烹煮現做的時間。</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="right-panel">
+                <h2>📅 7/10 (五) 行程規劃</h2>
+                <ul class="timeline">
+                    <li class="timeline-item">
+                        <div class="time-box">09:00 - 12:00</div>
+                        <div class="event-title">Egg Drop 南浦洞店 🥪 <span style="font-size:0.8rem; color:#e53e3e;">(製作較慢，需等30分+)</span></div>
+                        <div class="event-desc">
+                            不要忘了買隔壁的蛋塔喔！<br>
+                            <a class="map-link" href="https://naver.me/xqb1w0Se" target="_blank">🗺️ 地圖</a>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">12:00 - 14:00</div>
+                        <div class="event-title">Arte Museum 沉浸式藝術展 🎨</div>
+                        <div class="event-desc">
+                            <a class="map-link" href="https://naver.me/FriJyVNJ" target="_blank">🗺️ 地圖</a>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">14:00 - 16:00</div>
+                        <div class="event-title">午餐：明星一隻雞 🐔 <span style="font-size:0.8rem; color:#319795;">(建議訂位，現做需等)</span></div>
+                        <div class="event-desc">
+                            <a class="map-link" href="https://naver.me/xhPB9exD" target="_blank">🗺️ 地圖</a>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">16:00 - 19:00</div>
+                        <div class="event-title">南浦洞逛街大掃貨 🛍️</div>
+                        <div class="event-desc">
+                            必逛 Olive Young、樂天百貨！<br>
+                            <a class="map-link" href="https://naver.me/x9VjERCS" target="_blank">🗺️ 地圖</a>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">19:00+</div>
+                        <div class="event-title">晚餐時間 🍜</div>
+                        <div class="event-desc">買晚餐回 CU 超商或回飯店吃。</div>
+                    </li>
+                </ul>
+                <div class="back-to-top-container">
+                    <button class="back-to-top-btn" onclick="scrollToSchedule()">⬆️ 返回天數選擇</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== DAY 5 (7/11) ==================== -->
+        <div id="day5" class="day-content">
+            <div class="left-panel">
+                <h2>💡 今日重點與備忘</h2>
+                <div class="info-card">
+                    <h4>🏨 今日住宿地點</h4>
+                    <p>釜山大道酒店 (Seomyeon Brown Dot Hotel)</p>
+                    <a class="map-link" href="https://naver.me/GvWqsx1L" target="_blank">🗺️ NAVER MAP 地圖</a>
+                </div>
+                <div class="info-card" style="border-left-color: #3182ce;">
+                    <h4 style="color: #3182ce;">🌉 雲橋景點提醒</h4>
+                    <p style="font-size: 0.9rem; line-height: 1.5;">
+                        <span class="alert-text">東海龍宮雲橋</span>因為地處海邊，<span class="alert-text">如果風勢太大，現場會暫停開放</span>。出發前記得與松島海上纜車一併留意風力與天氣狀況！
+                    </p>
+                </div>
+            </div>
+            <div class="right-panel">
+                <h2>📅 7/11 (六) 行程規劃</h2>
+                <ul class="timeline">
+                    <li class="timeline-item">
+                        <div class="time-box">08:00 - 10:00</div>
+                        <div class="event-title">早餐時間 🍙</div>
+                        <div class="event-desc">吃前一天晚上買好的早餐。</div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">10:00 - 13:00</div>
+                        <div class="event-title">松島海上纜車 & 東海龍宮雲橋 🚠 <span style="font-size:0.8rem; color:#e53e3e;">(風大不開放雲橋)</span></div>
+                        <div class="event-desc">
+                            松島海上纜車：<a class="map-link" href="https://naver.me/F3EQJMIG" target="_blank">🗺️ 地圖</a>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">13:00 - 14:00</div>
+                        <div class="event-title">午餐：吃到紅油短桿隔壁的湯飯 🍲</div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">14:00 - 16:30</div>
+                        <div class="event-title">逛逛大創，回飯店稍微休息 💤</div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">16:30 - 18:30</div>
+                        <div class="event-title">李在模披薩 🍕</div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">18:30+</div>
+                        <div class="event-title">廣安里無人機表演 🌌</div>
+                        <div class="event-desc">
+                            廣安里無人機：<a class="map-link" href="https://naver.me/FTdEPNfl" target="_blank">🗺️ 地圖</a>
+                        </div>
+                    </li>
+                </ul>
+                <div class="back-to-top-container">
+                    <button class="back-to-top-btn" onclick="scrollToSchedule()">⬆️ 返回天數選擇</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== DAY 6 (7/12) ==================== -->
+        <div id="day6" class="day-content">
+            <div class="left-panel">
+                <h2>💡 今日重點與備忘</h2>
+                <div class="info-card">
+                    <h4>🏨 今日住宿地點</h4>
+                    <p>諾特拉米亞酒店 (Hotel Notte La Mia)</p>
+                    <a class="map-link" href="https://naver.me/IFEu5Hzv" target="_blank">🗺️ NAVER MAP 地圖</a>
+                </div>
+            </div>
+            <div class="right-panel">
+                <h2>📅 7/12 (日) 行程規劃</h2>
+                <ul class="timeline">
+                    <li class="timeline-item">
+                        <div class="time-box">08:00 - 10:00</div>
+                        <div class="event-title">早餐時間 🍳</div>
+                        <div class="event-desc">吃前一天晚上買好的早餐。</div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">10:00 - 11:30</div>
+                        <div class="event-title">配眼鏡 👓</div>
+                        <div class="event-desc">
+                            <a class="map-link" href="https://naver.me/FhuhFmqq" target="_blank">🗺️ 地圖</a>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">11:30 - 12:30</div>
+                        <div class="event-title">藥局採購 💊</div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">12:30 - 14:00</div>
+                        <div class="event-title">札嘎其市場買棉被 🛍️</div>
+                        <div class="event-desc">
+                            買元祖糖餅吃：<a class="map-link" href="https://naver.me/F93cSi9S" target="_blank">🗺️ 地圖</a>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">14:00 - 15:00</div>
+                        <div class="event-title">午餐：紅油短桿醬麵 🍜</div>
+                        <div class="event-desc">
+                            紅油短桿：<a class="map-link" href="https://naver.me/5qL2Eyq1" target="_blank">🗺️ 地圖</a>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">15:00 - 17:00</div>
+                        <div class="event-title">在飯店休息 🛌</div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">17:00 - 18:00</div>
+                        <div class="event-title">晚餐：Jeongjitgan 豬肉湯飯 🍲</div>
+                        <div class="event-desc">
+                            <a class="map-link" href="https://naver.me/xhPB9ZTM" target="_blank">🗺️ 地圖</a>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">18:00+</div>
+                        <div class="event-title">隨意逛逛回飯店 🌃</div>
+                    </li>
+                </ul>
+                <div class="back-to-top-container">
+                    <button class="back-to-top-btn" onclick="scrollToSchedule()">⬆️ 返回天數選擇</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== DAY 7 (7/13) ==================== -->
+        <div id="day7" class="day-content">
+            <div class="left-panel">
+                <h2>💡 今日重點與備忘</h2>
+                <div class="info-card">
+                    <h4>🏨 今日住宿地點</h4>
+                    <p>諾特拉米亞酒店 (Hotel Notte La Mia)</p>
+                    <a class="map-link" href="https://naver.me/IFEu5Hzv" target="_blank">🗺️ NAVER MAP 地圖</a>
+                </div>
+            </div>
+            <div class="right-panel">
+                <h2>📅 7/13 (一) 行程規劃</h2>
+                <ul class="timeline">
+                    <li class="timeline-item">
+                        <div class="time-box">08:00 - 10:00</div>
+                        <div class="event-title">Egg Box 吐司 🥪</div>
+                        <div class="event-desc">
+                            <a class="map-link" href="https://naver.me/5holkjbO" target="_blank">🗺️ 地圖</a>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">10:00 - 11:30</div>
+                        <div class="event-title">扭蛋店之旅 🧸</div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">11:30 - 12:30</div>
+                        <div class="event-title">買妹妹的鞋子 👟</div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">12:30 - 14:00</div>
+                        <div class="event-title">LASOOP 咖啡廳 ☕</div>
+                        <div class="event-desc">
+                            <a class="map-link" href="https://naver.me/GYDxENT8" target="_blank">🗺️ 地圖</a>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">14:00 - 17:30</div>
+                        <div class="event-title">逛田浦咖啡街 ☕🎨</div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">17:30 - 19:00</div>
+                        <div class="event-title">去 CU 買晚餐 🏪</div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="time-box">19:00+</div>
+                        <div class="event-title">回到飯店休息 🛌</div>
+                    </li>
+                </ul>
+                <div class="back-to-top-container">
+                    <button class="back-to-top-btn" onclick="scrollToSchedule()">⬆️ 返回天數選擇</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== DAY 8 (7/14) ==================== -->
+        <div id="day8" class="day-content">
+            <div class="left-panel">
+                <h2>💡 今日重點與備忘</h2>
+                <div class="info-card">
+                    <h4>🎒 返台提醒</h4>
+                    <p>檢查護照、退稅單據、隨身重要行李。</p>
+                </div>
+            </div>
+            <div class="right-panel">
+                <h2>📅 7/14 (二) 行程規劃</h2>
+                <ul class="timeline">
+                    <li class="timeline-item">
+                        <div class="time-box">08:00+</div>
+                        <div class="event-title">回家 ✈️🏠</div>
+                        <div class="event-desc">滿載美好的回憶，準備搭機返台！</div>
+                    </li>
+                </ul>
+                <div class="back-to-top-container">
+                    <button class="back-to-top-btn" onclick="scrollToSchedule()">⬆️ 返回天數選擇</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JS 邏輯區 -->
+    <script>
+        // 頁籤切換控制
+        function switchDay(dayNum) {
+            // 移除所有頁籤的 active 狀態
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // 隱藏所有日的內容
+            const contents = document.querySelectorAll('.day-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            // 尋找目標按鈕與內容區塊並顯示
+            buttons[dayNum].classList.add('active');
+            document.getElementById('day' + dayNum).classList.add('active');
+        }
+
+        // 一鍵回到行程頂端（選天數那裡）
+        function scrollToSchedule() {
+            const anchor = document.getElementById('schedule-anchor');
+            anchor.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
